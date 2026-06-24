@@ -23,7 +23,7 @@ const seedWorkouts = [
   {
     name: 'Strength Training',
     duration: 55,
-    caloriesBurned: 420,
+    caloriesBurned: 400,
     date: new Date('2026-06-23T08:15:00.000Z'),
   },
 ];
