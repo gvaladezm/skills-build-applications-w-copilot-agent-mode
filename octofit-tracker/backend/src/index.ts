@@ -1,11 +1,10 @@
 import express from 'express';
 import cors from 'cors';
-import mongoose from 'mongoose';
 import workoutRoutes from './routes/workoutRoutes';
+import { connectToDatabase } from './database';
 
 const app = express();
 const PORT = 8000;
-const MONGO_URI = 'mongodb://127.0.0.1:27017/octofit-tracker';
 
 app.use(cors());
 app.use(express.json());
@@ -20,9 +19,9 @@ app.get('/health', (_req, res) => {
 
 app.use('/api/workouts', workoutRoutes);
 
-mongoose.connect(MONGO_URI)
+connectToDatabase()
   .then(() => {
-    console.log('Connected to MongoDB at', MONGO_URI);
+    console.log('Connected to MongoDB');
     app.listen(PORT, () => {
       console.log(`Backend listening on http://localhost:${PORT}`);
     });

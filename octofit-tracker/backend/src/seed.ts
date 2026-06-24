@@ -1,7 +1,5 @@
-import mongoose from 'mongoose';
 import Workout from './models/Workout';
-
-const MONGO_URI = 'mongodb://127.0.0.1:27017/octofit_db';
+import { connectToDatabase, disconnectFromDatabase } from './database';
 
 const seedWorkouts = [
   {
@@ -32,8 +30,8 @@ const seedWorkouts = [
 
 async function runSeed() {
   try {
-    await mongoose.connect(MONGO_URI);
-    console.log('Connected to MongoDB at', MONGO_URI);
+    await connectToDatabase();
+    console.log('Connected to MongoDB for seeding.');
 
     await Workout.deleteMany({});
     console.log('Cleared existing workout records.');
@@ -43,7 +41,7 @@ async function runSeed() {
   } catch (error) {
     console.error('Failed to seed database:', error);
   } finally {
-    await mongoose.disconnect();
+    await disconnectFromDatabase();
     console.log('Disconnected from MongoDB.');
   }
 }
