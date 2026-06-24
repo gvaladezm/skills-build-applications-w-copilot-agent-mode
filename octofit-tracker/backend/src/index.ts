@@ -1,6 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import mongoose from 'mongoose';
+import workoutRoutes from './routes/workoutRoutes';
 
 const app = express();
 const PORT = 8000;
@@ -16,6 +17,8 @@ app.get('/', (_req, res) => {
 app.get('/health', (_req, res) => {
   res.json({ status: 'ok', port: PORT, mongodb: '27017' });
 });
+
+app.use('/api/workouts', workoutRoutes);
 
 mongoose.connect(MONGO_URI)
   .then(() => {
