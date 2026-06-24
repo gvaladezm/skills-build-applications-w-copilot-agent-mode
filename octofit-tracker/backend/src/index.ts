@@ -1,7 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import workoutRoutes from './routes/workoutRoutes';
-import { connectToDatabase } from './database';
+import { connectDatabase } from './database';
 
 const app = express();
 const PORT = 8000;
@@ -19,7 +19,7 @@ app.get('/health', (_req, res) => {
 
 app.use('/api/workouts', workoutRoutes);
 
-connectToDatabase()
+connectDatabase()
   .then(() => {
     console.log('Connected to MongoDB');
     app.listen(PORT, () => {

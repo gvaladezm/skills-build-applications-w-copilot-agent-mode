@@ -1,5 +1,5 @@
 import Workout from './models/Workout';
-import { connectToDatabase, disconnectFromDatabase } from './database';
+import { connectDatabase, disconnectDatabase } from './database';
 
 const seedWorkouts = [
   {
@@ -30,7 +30,7 @@ const seedWorkouts = [
 
 async function runSeed() {
   try {
-    await connectToDatabase();
+    await connectDatabase();
     console.log('Connected to MongoDB for seeding.');
 
     await Workout.deleteMany({});
@@ -41,7 +41,7 @@ async function runSeed() {
   } catch (error) {
     console.error('Failed to seed database:', error);
   } finally {
-    await disconnectFromDatabase();
+    await disconnectDatabase();
     console.log('Disconnected from MongoDB.');
   }
 }
